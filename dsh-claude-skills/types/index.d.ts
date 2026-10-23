@@ -71,6 +71,10 @@ export interface ClaudeSkillsConfig {
   readonly userClaudeRank?: number
   /** Follow symlinked bundles and files. Default `true`. */
   readonly followSymlinks?: boolean
+  /** Invalidate the catalog when `.claude` changes (live reload). Default `true`. */
+  readonly watch?: boolean
+  /** Debounce window for watcher bursts in ms. Default `150`. */
+  readonly watchDebounceMs?: number
 }
 
 /** Minimal host context this plugin uses. */
@@ -87,6 +91,8 @@ export declare class ClaudeSkillProvider implements SkillProvider {
   list(options?: SkillLookupOptions): Promise<readonly SkillCandidate[] | { readonly candidates: readonly SkillCandidate[], readonly complete: boolean }>
   get(candidate: SkillCandidate, options?: SkillLookupOptions): Promise<SkillDefinition | undefined>
   readSkill(skillPath: string, signal?: AbortSignal, fallbackName?: string): Promise<unknown>
+  /** Stop watching; called automatically when the registration aborts. */
+  dispose(): void
   warn(message: string): void
 }
 

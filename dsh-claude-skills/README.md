@@ -6,7 +6,7 @@ It contributes `<gitRoot>/.claude/skills` and `~/.claude/skills` (or `$CLAUDE_CO
 
 Part of the A+B build described in [`../dsh-compat-landscape.md`](../dsh-compat-landscape.md): gap **G1** (no `.claude/skills` provider) plus the conformance suite from **G3**.
 
-> **Status: installed and verified on DeepSeek Harness `0.2.1-rc.2.** Mounted in the `web` and `headless` profiles as `id: claude-skills`. Verified through the live registry on a fresh host boot: `.claude`-only skills are served as `user-claude/claude-code` and `project-claude/claude-code`. While wiring this up, one real mount bug surfaced: Cordis refuses `ctx.skills` access unless the plugin declares `export const inject = ['skills']` — the error is `cannot get property "skills" without inject`, and the plugin silently does not activate. There is a regression test for it.
+> **Status: v0.2.0 (live reload) installed and verified on DeepSeek Harness `0.2.1-rc.2.** Mounted in the `web` and `headless` profiles as `id: claude-skills`. Verified through the live registry on a fresh host boot: `.claude`-only skills are served as `user-claude/claude-code` and `project-claude/claude-code`. While wiring this up, one real mount bug surfaced: Cordis refuses `ctx.skills` access unless the plugin declares `export const inject = ['skills']` — the error is `cannot get property "skills" without inject`, and the plugin silently does not activate. There is a regression test for it.
 
 ## What it does
 
@@ -67,6 +67,8 @@ All fields optional; validated at apply time (a malformed value throws instead o
 | `projectClaudeRank` | `900` | duplicate rank, project root |
 | `userClaudeRank` | `950` | duplicate rank, user root |
 | `followSymlinks` | `true` | follow symlinked bundles/files |
+| `watch` | `true` | invalidate the catalog when `.claude` changes (live reload) |
+| `watchDebounceMs` | `150` | debounce window for watcher bursts |
 
 Example `~/.dsh/profiles/web/cordis.patch.yml` override:
 
@@ -103,10 +105,37 @@ cat /tmp/skills.txt   # count, then: name <TAB> source <TAB> provider
 
 `-` writes to stderr instead of a file. The probe is off unless the variable is set.
 
+## Live reload (watcher)
+
+Without a watcher, the registry caches a complete catalog per scope — a skill added while a session is running stays invisible until the host restarts. With the watcher on (default), the provider watches each root it has seen and, on any change, calls the registration's `invalidate()` after a **150 ms** debounce. That emits `skills/change`, the next model step re-snapshots, and a new `<available_skills>` catalog lands in the live session — **no restart**.
+
+- Implementation: `node:fs.watch`, no dependency. Recursive where the platform supports it (macOS, Windows, Node ≥ 19.1 Linux); otherwise it degrades to top-level watching and logs one warning.
+- Roots are attached lazily on the first `list()` for a cwd. A root that does not exist yet is picked up on a later `list()`.
+- Watchers are `persistent: false` (they never keep a headless host alive) and are disposed when the registration aborts.
+- A body-only edit also invalidates; that costs one catalog rebuild, and since `name`/`description` are unchanged no catalog message is emitted (the registry digests rendered entries).
+
+Turn it off if you synchronise `~/.claude` over a network filesystem and see event storms:
+
+```yaml
+- target: claude-skills
+  config:
+    watch: false
+```
+
+**Verify it live:** in a running session, add a skill that nothing else defines —
+
+```bash
+mkdir -p ~/.claude/skills/my-new-skill
+printf -- '---\nname: my-new-skill\ndescription: Live reload check.\n---\nLIVE-OK\n' \
+  > ~/.claude/skills/my-new-skill/SKILL.md
+```
+
+then ask the same session to load `my-new-skill`. Before v0.2.0 that returned `unknown or no longer available`; now it loads within a step or two.
+
 ## Tests
 
 ```bash
-node --test          # 46 tests, no dependencies
+node --test          # 54 tests, no dependencies
 ```
 
 The suite is the point, not an afterthought — it encodes the rules so drift is visible:
@@ -117,13 +146,14 @@ The suite is the point, not an afterthought — it encodes the rules so drift is
 | `test/roots.test.js` | git-root walk (dir **and** worktree file), root flags, rank invariants |
 | `test/provider.test.js` | real temp `.claude/` trees: sources/ranks, flat + bundle skills, skip rules, `get()` body, deletion, unreadable root → incomplete, symlinks |
 | `test/precedence.test.js` | `docs/subsystems/skills.md` duplicate rule: rank → provider order → local order |
+| `test/watcher.test.js` | real `fs.watch`: add/edit triggers invalidation, debounce coalesces bursts, dispose stops it, provider wires `control.invalidate`, abort disposes |
 | `test/entry.test.js` | `apply()` registers exactly one provider synchronously; `inject = ['skills']` regression; config validation |
 
 `node --test` with no arguments discovers `test/**/*.test.js` (Node 24 does not accept a bare directory argument).
 
 ## Known limitations (v1)
 
-- **No watcher.** Discovery re-scans on each `list()`; a newly added `.claude` skill becomes visible when the registry invalidates (restart, `skills/change`, or a future watcher). The shipped provider uses Chokidar; adding it is the obvious v2.
+- **Watcher scope:** recursive `fs.watch` where available, top-level fallback otherwise; project roots attach on first `list()` for their cwd, so a *brand-new* project root is watched from the next list, not retroactively. No polling or Chokidar-grade stability heuristics.
 - **Skills only.** `.claude/commands/*.md`, `agents/*.md`, `hooks/hooks.json` and `settings.json` permissions are out of scope — see the landscape doc, gaps G2/G4. Note that DSH already bridges Claude Code *mods* officially and reads `CLAUDE.md` natively.
 - No recursive `**/SKILL.md` discovery (matches both Claude Code and the shipped provider).
 - Structural type copies in `src/contracts.js` instead of importing `@deepseek-ai/dsh-skill`; swap to `import type` once the peer dependency is installed.
@@ -136,10 +166,11 @@ src/provider.js     ClaudeSkillProvider (list/get)
 src/roots.js        git-root walk, roots, ranks, claudeHome
 src/frontmatter.js  YAML subset + Claude Code → DSH mapping
 src/merge.js        duplicate-resolution rule as executable spec
+src/watcher.js      debounced fs.watch → registration.invalidate()
 src/contracts.js    mirrored 0.2.1-rc.2 types (JSDoc only)
 types/index.d.ts    public typings (no peer install needed)
 cordis.patch.yml    profile mount
-test/*.test.js      46 conformance tests
+test/*.test.js      54 conformance tests
 ```
 
 MIT.

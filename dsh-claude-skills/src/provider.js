@@ -16,6 +16,7 @@ import { readFile, readdir, stat } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 
 import { parseFrontmatter, toParsedSkill } from './frontmatter.js'
+import { RootWatcher } from './watcher.js'
 import {
   claudeRoots,
   pathExists,
@@ -35,6 +36,8 @@ const ABSENT_CODES = new Set(['ENOENT', 'ENOTDIR'])
  * @property {number} [projectClaudeRank] default 900
  * @property {number} [userClaudeRank] default 950
  * @property {boolean} [followSymlinks] follow symlinked bundles/files, default true
+ * @property {boolean} [watch] invalidate the catalog when `.claude` changes, default true
+ * @property {number} [watchDebounceMs] debounce window for watcher bursts, default 150
  */
 
 /**
@@ -53,6 +56,8 @@ export function normalizeConfig(config = {}) {
     projectClaudeRank: rankOr(config.projectClaudeRank, PROJECT_CLAUDE_RANK, 'projectClaudeRank'),
     userClaudeRank: rankOr(config.userClaudeRank, USER_CLAUDE_RANK, 'userClaudeRank'),
     followSymlinks: booleanOr(config.followSymlinks, true, 'followSymlinks'),
+    watch: booleanOr(config.watch, true, 'watch'),
+    watchDebounceMs: durationOr(config.watchDebounceMs, 150, 'watchDebounceMs'),
   }
 }
 
@@ -69,6 +74,15 @@ function stringOr(value, fallback, field) {
 function booleanOr(value, fallback, field) {
   if (value === undefined) return fallback
   if (typeof value !== 'boolean') throw new TypeError(`claude-skills: config.${field} must be a boolean`)
+  return value
+}
+
+/** @param {unknown} value @param {number} fallback @param {string} field */
+function durationOr(value, fallback, field) {
+  if (value === undefined) return fallback
+  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+    throw new TypeError(`claude-skills: config.${field} must be a non-negative finite number`)
+  }
   return value
 }
 
@@ -102,6 +116,16 @@ export class ClaudeSkillProvider {
     this.followSymlinks = normalized.followSymlinks
     this.ctx = ctx
     this.control = control
+    this.watchDebounceMs = normalized.watchDebounceMs
+    /** @type {RootWatcher | undefined} */
+    this.watcher = normalized.watch
+      ? new RootWatcher({
+        debounceMs: normalized.watchDebounceMs,
+        onInvalidate: () => this.#invalidate(),
+        logger: (message) => this.warn(message),
+      })
+      : undefined
+    control?.signal?.addEventListener('abort', () => this.dispose(), { once: true })
   }
 
   /**
@@ -119,6 +143,9 @@ export class ClaudeSkillProvider {
       projectClaudeRank: this.projectClaudeRank,
       userClaudeRank: this.userClaudeRank,
     })
+    // Watch before scanning: a change that lands mid-scan still schedules an
+    // invalidation instead of being missed by every later cached catalog.
+    this.watcher?.ensure(roots.map(root => root.path))
     /** @type {import('./contracts.js').SkillCandidate[]} */
     const candidates = []
     let complete = true
@@ -225,6 +252,21 @@ export class ClaudeSkillProvider {
       // A dangling symlink is not a skill; skip it without failing discovery.
     }
     return undefined
+  }
+
+  /**
+   * Ask the registry to rebuild catalogs. Called from the debounced watcher;
+   * a no-op when the registration is already gone (control.signal aborted).
+   */
+  #invalidate() {
+    if (this.control?.signal?.aborted === true) return
+    this.control?.invalidate?.()
+  }
+
+  /** Stop watching. Called from the registration abort signal; safe twice. */
+  dispose() {
+    this.watcher?.dispose()
+    this.watcher = undefined
   }
 
   /**

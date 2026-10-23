@@ -72,6 +72,8 @@ test('normalizeConfig applies documented defaults', () => {
   assert.equal(config.projectClaudeRank, 900)
   assert.equal(config.userClaudeRank, 950)
   assert.equal(config.followSymlinks, true)
+  assert.equal(config.watch, true)
+  assert.equal(config.watchDebounceMs, 150)
 })
 
 test('normalizeConfig rejects malformed config loudly', () => {
