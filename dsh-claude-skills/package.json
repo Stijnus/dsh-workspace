@@ -1,0 +1,58 @@
+{
+  "name": "dsh-claude-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Claude Code skill provider for DeepSeek Harness \u2014 exposes ~/.claude/skills and <project>/.claude/skills to ctx.skills without touching the .claude directory.",
+  "main": "src/index.js",
+  "types": "types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/**/*.js",
+    "types/**/*.d.ts",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:verbose": "node --test --test-reporter=spec"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-skill": "^0.2.1-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-skill": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "claude-code",
+    "skills",
+    "compat",
+    "agent-skills"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

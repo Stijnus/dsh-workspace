@@ -1,0 +1,6 @@
+# dsh bundle patch: inserts this plugin into a profile's layer stack.
+# Shape mirrors third-party DSH plugins (e.g. dshmarket): a top-level array of
+# loader patch entries. `id` is the composition row; `name` is the npm package.
+- insert:
+    - id: claude-skills
+      name: 'dsh-claude-skills'
