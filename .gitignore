@@ -17,3 +17,7 @@
 
 # Build artifacts.
 /dsh-composer-predictions-1.0.0.tgz
+
+# dsh-custom-agents: local verification evidence (desktop-profile backup and a
+# screenshot of the user's own sessions) stays on disk only.
+/dsh-custom-agents/verification/

@@ -1,0 +1,12 @@
+{
+  "name": "@local/dsh-reviewer-preset",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only reviewer agent preset for DeepSeek Harness",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

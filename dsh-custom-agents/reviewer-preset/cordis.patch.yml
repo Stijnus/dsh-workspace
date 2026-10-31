@@ -1,0 +1,76 @@
+# A custom "Reviewer" agent preset — read-only, no shell, no file writes.
+#
+# A preset is just an `@deepseek-ai/dsh-agent-preset` declaration inside an
+# ordinary Cordis bundle patch. Installing this bundle adds a `reviewer` entry
+# to the Agent presets roster; new tasks can then start under it.
+#
+# It is read-only by composition:
+#   * `write`/`edit` are switched off in tool-fs, and there is no shell,
+#     terminal, subagent, workflow, or plugin-manager row at all;
+#   * `web_fetch` is off (search only), so it cannot pull arbitrary pages;
+#   * pair it with the Read Only permission preset for the session, so the
+#     sandbox also denies any write the toolset does not expose.
+- insert:
+    - id: preset-reviewer
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: reviewer
+        name: Reviewer
+        description: Read-only code review agent. Reads and searches the workspace, reports findings, and cannot write files or run commands.
+        order: 10
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                You are a meticulous, read-only code review agent. Read and
+                search the session's working directory, then report findings
+                with file and line references, severity, and concrete fixes.
+                You have no shell and cannot modify files: never claim that you
+                changed or executed anything.
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          # Read-only filesystem tools: write and edit are omitted.
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              read: true
+              readImage: true
+              write: false
+              edit: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          # Web search only; fetching arbitrary pages is disabled.
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              search: true
+              fetch: false
+              searchMaxResults: 8
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          # Skills (review checklists, repo conventions) and context compaction.
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
