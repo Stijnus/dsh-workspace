@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "builtAt": "2026-10-31T11:30:19.200Z",
+  "note": "written by tools/build.sh after validation; do not edit by hand",
+  "patch": "9572b9abb3b4ab92137bce124a7f7828430d8e0d11d8117ca1eb5cf731cccb07",
+  "skills": "09db91eeea3656bd099cc138f1d942ac89c8960afb28398928246315e069f558",
+  "aliases": "028b1c521a0a05c435f2bb1cffe2801d542b02de7dd8cd5f863bb5a682095f2c",
+  "upstreamCommit": "d4f1ebe72e8314c3a0c6135bb82f623c650f7218"
+}
