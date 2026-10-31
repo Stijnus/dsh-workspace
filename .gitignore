@@ -1,0 +1,19 @@
+# Local working artifacts — intentionally not repository content.
+
+# Cross-conversation operations handoff for a different plugin project
+# (release/distribution notes incl. credential workflow). Sensitive, stale;
+# keep on disk only. See audit/ for the documentation that is committed.
+/HANDOFF.md
+
+# Extracted DeepSeek Harness app.asar internals (proprietary app code, ~20 MB).
+/.dsh-recon/
+
+# Playwright CLI browser session state, snapshots and console logs.
+/.playwright-cli/
+
+# Symlinks into the other plugin workspace; checkout-specific, not source.
+/composer-predictions
+/prompt-optimizer
+
+# Build artifacts.
+/dsh-composer-predictions-1.0.0.tgz
