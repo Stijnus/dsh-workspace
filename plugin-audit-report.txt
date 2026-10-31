@@ -1,0 +1,157 @@
+PLUGIN AUDIT — PER-PLUGIN BUG STATUS (Codex-agent work review)
+Generated 2026-10-25, Europe/Brussels, from read-only repo analysis.
+
+ROOTS
+  [WS]      /Users/stijnus/Documents/deepseek-harness/default-workspace
+  [PLUGINS] /Users/stijnus/Developer/GitHub/Deepseek Plugins
+
+EVIDENCE LIMIT
+  /Users/stijnus/Documents/Codex is not readable ("Operation not permitted").
+  No Codex task logs were read. Anything depending on those logs is marked
+  unverified, never estimated. No live GUI, Electron, browser, VoiceOver or npm
+  registry check was possible; tests were run locally where dependencies allowed.
+
+OVERALL PROGRESS
+  7 plugins inventoried (each appears exactly once below). 74 claimed bugs/issues
+  were audited: 71 have the patched code present at HEAD (partial coverage noted),
+  2 are confirmed open, 1 is an unverified runtime crash. 164 tests were executed
+  and 164 passed; 11 prompt-optimizer host tests could not run (no node_modules);
+  1 plugin has no tests. Five plugins have reviewable git history; dsh-workspace-status
+  has no git at all and dsh-sidebar-hello is an untracked working tree, so both stay static-only.
+
+PER-PLUGIN STATUS
++--------------------------------+------+----------+--------------+--------------------------------------------------------------------+----------------------------------------------------------------------------+
+| Plugin                         | Bugs | Resolved | Open         | Verification                                                       | Evidence                                                                   |
++--------------------------------+------+----------+--------------+--------------------------------------------------------------------+----------------------------------------------------------------------------+
+| dsh-claude-skills 0.2.0        | 7    | 5        | 2            | 54/54 tests pass; live mount/reload claims unverified              | [WS] dsh-claude-skills/src/index.js:17; 78531f1; frontmatter.js:166        |
+| dsh-sidebar-hello 0.1.0        | 0    | 0        | 0            | No tests, no git history; static read only (all claims unverified) | [WS] plugins/dsh-sidebar-hello/lib/client.js:17,160; no .git               |
+| dsh-composer-predictions 1.2.5 | 18   | 18       | 0            | 36/36 tests; 3 fixes untested, 2 partial                           | [WS] composer-predictions/client.js:208,529; index.js:215,251,327; 6fe092f |
+| dsh-prompt-optimizer 0.2.1     | 5    | 5        | 0            | 13/13 client tests; 11/24 host tests blocked without deps          | [WS] prompt-optimizer/client.js:231; index.js:273-274; c4952a2             |
+| dsh-moodboard 0.2.5            | 36   | 35       | 0 (1 unver.) | 17/17 tests; client never rendered; 1 crash unverified             | [PLUGINS] dsh-moodboard/index.js:279; client.js:3321; 0fd8528; e4ebb8f     |
+| dsh-move-to-workspace 0.1.9    | 8    | 8        | 0            | 23/23 tests; 5 residual risk paths; live host unverified           | [PLUGINS] dsh-move-to-workspace/index.js:294,816; client.js:1735; ef775d4  |
+| dsh-workspace-status 0.1.0     | 0    | 0        | 0            | No .git at all; 21/21 tests; every claim static-only               | [PLUGINS] dsh-workspace-status/package.json:40; client.js:32; no .git      |
++--------------------------------+------+----------+--------------+--------------------------------------------------------------------+----------------------------------------------------------------------------+
+  Totals: 74 found | 71 resolved | 2 open | 1 unverified (71 + 2 + 1 = 74).
+  The 1 unverified item is the moodboard GUI crash; its Open cell reads "0 (1 unver.)".
+  "Resolved" = patched code re-read at the cited line; it does not mean live-tested.
+  Open items and partial/unverified flags are detailed below.
+
+CODE-CONFIRMED FINDINGS NOT VISIBLE FROM COMMIT MESSAGES
+  - composer 1.2.4 own-card anchor exists: anchor.closest('[data-composer-card]')
+    at client.js:208, but reverting it to document.querySelector STILL passes
+    36/36 tests (mutation probe) — the headline fix has no regression guard.
+  - composer 1.2.2 admission/owner check is real (index.js:215-220) but Host/Origin
+    enforcement is delegated to ctx.connection.admit; the test fake emulates it.
+  - prompt-optimizer 0.2.1 interrupted/cancelled guards are real (client.js:176,
+    203,211,231-236) but index.js:274 accepts finish.kind === 'max-tokens' as
+    success, so a token-truncated rewrite can still replace the draft (partial).
+  - moodboard's only plugin-attributable GUI error was a real render crash:
+    "ReferenceError: Cannot access 'filtered' before initialization" in
+    MoodboardPage (.playwright-cli/console-2026-10-25T13-45-07-170Z.log:2,13)
+    at 14:45:12 local, during uncommitted 0.2.3 WIP. No tagged revision contains
+    it; current client.js declares `filtered` at :3321 before all uses; no commit
+    proves the exact fix, so it is classified unverified. The suite never renders
+    client.js, so this bug class is untestable as written.
+  - claude-skills has 2 genuine open issues: stale "v1 intentionally ships no
+    watcher" comment (src/provider.js:5-8 contradicts watcher at :120-127), and
+    README.md:93 claims anchors throw FrontmatterError, but anchors/`|+` are
+    silently accepted as strings (src/frontmatter.js:166-182; reproduced).
+  - move-to-workspace has 5 residual risk paths: no rollback of a durable copy
+    after attach/archive failure, half-written log on append/flush failure,
+    recheck-to-archive TOCTOU, delete mutates state before rm without
+    compensation, and untested organize-reuse registry.create.
+
+INVENTORY (authoritative list)
+  Every plugin was identified by manifest (`dsh.bundle.patch`), Cordis patch row,
+  and host/client entry point:
+  1. dsh-claude-skills v0.2.0 — package.json main src/index.js; patch row
+     claude-skills; entry src/index.js (apply + inject ['skills']); tracked by [WS] git.
+  2. dsh-sidebar-hello v0.1.0 — package.json main lib/index.js; dsh.client.platform
+     web; patch row sidebar-hello; client lib/client.js; untracked working tree.
+  3. dsh-composer-predictions v1.2.5 — exports . and ./client; patch row
+     composer-predictions; entry index.js routes + client.js; [WS] symlink, own git.
+  4. dsh-prompt-optimizer v0.2.1 — @stijnus/dsh-prompt-optimizer; patch row
+     prompt-optimizer; entry index.js SSE + client.js; [WS] symlink, own git.
+  5. dsh-moodboard v0.2.5 — @stijnus/dsh-moodboard; patch row moodboard; host
+     index.js + client.js; [PLUGINS] git.
+  6. dsh-move-to-workspace v0.1.9 — patch row move-to-workspace; host index.js
+     routes + client.js; [PLUGINS] git.
+  7. dsh-workspace-status v0.1.0 — patch row workspace-status; host no-op
+     index.js + client.js; [PLUGINS], NO .git.
+
+CODEX-AGENT ACTIVITY TRACE (what is actually attributable)
++------------------------------+--------------------------+------------------------------------------------+--------------------------------------------+
+| Change / range               | Plugin touched           | Agent attribution                              | Evidence                                   |
++------------------------------+--------------------------+------------------------------------------------+--------------------------------------------+
+| Release 1.2.2 (6fe092f)      | dsh-composer-predictions | Codex — explicit log reference                 | HANDOFF.md:116 (Codex outputs path)        |
+| Release 1.2.3 (a5cdacd)      | dsh-composer-predictions | Codex — explicit log reference                 | HANDOFF.md:71-74 (Codex outputs paths)     |
+| Release 1.2.4 (2330e2e)      | dsh-composer-predictions | Not stated; same workstream, probable Codex    | HANDOFF.md:1-23; no agent/log path         |
+| 1.1.x to 1.2.0               | dsh-composer-predictions | "previous agent", unnamed                      | HANDOFF.md:193                             |
+| 35f69f9 -> 88a6775 (reset)   | dsh-prompt-optimizer     | Unverified; trees byte-identical to standalone | reflog reset 11:29:29; git am 11:27:03     |
+| 16 commits + 2 stashes       | dsh-moodboard            | Unverified; "other-agent" stash label only     | stash@{0}/stash@{1}; integrated in ed5f560 |
+| 22 commits                   | dsh-move-to-workspace    | Unverified; no agent marker                    | ef775d4; single author=committer identity  |
+| 3 commits (2015bca, 78531f1) | dsh-claude-skills        | Unverified; no agent marker                    | 78531f1                                    |
+| working tree only            | dsh-sidebar-hello        | Unknown; no git history                        | no .git                                    |
+| working tree only            | dsh-workspace-status     | Unknown; no git history                        | no .git                                    |
++------------------------------+--------------------------+------------------------------------------------+--------------------------------------------+
+  Reading: only dsh-composer-predictions has explicit Codex attribution (release
+  reports filed under /Users/stijnus/Documents/Codex). Local DSH session titles
+  also show "Codex composer predictions tab completion" snapshots at 10:44/10:46
+  ([WS] .playwright-cli/page-2026-10-25T10-44-30-759Z.yml:32-42). There is NO
+  Codex marker in the moodboard or move-to-workspace histories (grep of tracked
+  files, commit bodies, reflog, stashes, 131 moodboard playwright artifacts).
+  Codex work on those two is therefore unverified, not disproven: the external
+  Codex logs are permission-denied. Their code WAS reviewed here via git/diff.
+
+BLOCKERS
+  - Codex attribution hole: /Users/stijnus/Documents/Codex is EPERM. Only
+    composer-predictions has explicit Codex evidence; moodboard, move-to-workspace,
+    workspace-status, claude-skills, sidebar-hello and prompt-optimizer agent
+    authorship is unverified. Do not write "Codex did X" for those.
+  - composer-predictions 1.2.4 multi-composer fix is ungated: mutating
+    client.js:208 back to document.querySelector still passes 36/36. HANDOFF
+    admits the repro is "reporter confirmation", not automated.
+  - prompt-optimizer host half cannot be tested in this checkout (11/24 tests fail
+    ENOENT on node_modules); max-tokens truncation is still applied as success.
+  - moodboard test suite never executes client.js (readFile/string assertions
+    only), so the 0.2.3 TDZ crash class remains unguarded; installed profile is
+    v0.2.4, so the v0.2.5 failed-load fix has not been live-exercised.
+  - dsh-workspace-status has no .git and no parent repo: no commits, tags,
+    authorship or release provenance. All 0.1.0 claims are static-only.
+  - dsh-sidebar-hello is an untracked working tree only (no git, no tests); its
+    README "verified" claims have no executable evidence in the repo.
+  - move-to-workspace durability: 5 residual paths above can leave copies,
+    half-written logs or mutated workspace state without compensation.
+  - Stale/contradictory artifacts: HANDOFF stops at 1.2.4 (predates 1.2.5
+    commit 31f5b5c), launch-kit.md says npm 1.2.0, CHANGELOG link footers stop at
+    1.1.3, and [WS] dsh-composer-predictions-1.0.0.tgz is stale (v1.0.0, 9 files,
+    never published — first release was 1.1.0).
+  - Live verification is unavailable for all plugins: no GUI/Electron/browser run,
+    and installed moodboard profile copy is 0.2.4 not 0.2.5.
+
+RANKED NEXT ACTIONS (highest risk first)
+  1. Add regression tests for composer-predictions 1.2.4 (own-card anchor +
+     session-switch setBox(null)); mutation proves both are currently unguarded.
+     Then reproduce multi-composer bleed live before calling 1.2.4 closed.
+  2. Make prompt-optimizer host suite runnable (npm ci) and treat finish.kind
+     'max-tokens' as a failure or trim to last complete line; add a truncation
+     test so a cut rewrite cannot replace the draft.
+  3. Render-test moodboard client.js (mount MoodboardPage, main slot) and rerun
+     the 0.2.3 crash scenario; install 0.2.5 and exercise failed-load protection.
+  4. Put dsh-workspace-status under git (init, commit, tag v0.1.0) and commit
+     dsh-sidebar-hello; then re-audit both, since neither has reviewable history.
+  5. Harden move-to-workspace transaction ordering: rollback/cleanup after
+     attach/archive failure, atomic append/flush, lock around recheck+archive,
+     compensating delete order, plus failure-injection tests.
+  6. Close claude-skills' two open items: fix the stale provider.js comment and
+     either reject YAML anchors/`|+` or correct README.md:93 with new tests.
+  7. Reconcile release artifacts/docs: refresh HANDOFF to 1.2.5, fix launch-kit
+     version, remove/archive the stale 1.0.0 tarball, restore CHANGELOG footers.
+  8. Obtain Codex task logs with user permission (copy from Documents/Codex), then
+     update attribution cells for moodboard/move-to-workspace/workspace-status;
+     until then keep them explicitly unverified.
+
+SUPPORTING AUDIT FILES
+  [WS] audit/claude-skills.md, audit/composer-predictions.md,
+  audit/optimizer-sidebar.md, audit/moodboard.md, audit/move-workspace.md
+  (full per-bug evidence, code line citations, test output, unverified lists).
