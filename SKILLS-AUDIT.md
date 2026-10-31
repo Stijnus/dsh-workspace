@@ -1,7 +1,7 @@
 # Skills audit — installed roots, deepseek-stack integrity, DSH registry truth
 Audited 2026-10-31 on **DSH 0.2.1-rc.5** (desktop profile, GUI `127.0.0.1:50910`); read-only for `~/.agents/skills`.
-Facts were re-derived by [`audit-roots.mjs`](https://github.com/Stijnus/dsh-skills-manager/blob/main/verify/audit-roots.mjs) →
-[audit-roots.json](https://github.com/Stijnus/dsh-skills-manager/blob/main/verify/raw/audit-roots.json), parsing frontmatter with the same `yaml@2.9.1`
+Facts were re-derived by [`audit-roots.mjs`](https://github.com/Stijnus/dsh-skills-studio/blob/main/verify/audit-roots.mjs) →
+[audit-roots.json](https://github.com/Stijnus/dsh-skills-studio/blob/main/verify/raw/audit-roots.json), parsing frontmatter with the same `yaml@2.9.1`
 the shipped provider uses (subset fallback without `--yaml-module`).
 
 ## 1. Inventory (4 contract roots scanned)
@@ -42,7 +42,7 @@ The 11 FAILs: **8 false positives** — validate.mjs' hand-rolled YAML parser re
 (accessibility, playwright-best-practices, reverse-engineer-anything, supabase, supabase-postgres-best-practices,
 vercel-react-best-practices, vibe-to-ui, web-design-guidelines), while the provider parses them with `yaml@2.9.1`
 (`skill-filesystem/lib/index.js:7,784`) and **all 8 appear in this session's live model catalog** (proof:
-[catalog-model-71.txt](https://github.com/Stijnus/dsh-skills-manager/blob/main/verify/raw/catalog-model-71.txt)); **3 genuine** over-cap descriptions
+[catalog-model-71.txt](https://github.com/Stijnus/dsh-skills-studio/blob/main/verify/raw/catalog-model-71.txt)); **3 genuine** over-cap descriptions
 (computer-use 548, orca-cli 782, orchestration 813 > 500). WARNs: code-review (419 chars, no H1), find-skills
 (303), playwright-cli (77, `allowed-tools`). Pack source validates clean, so this is tool scope, not a bad install.
 Conflict overlap pairs (0.185 ds-design-audit~web-design-guidelines, 0.172 ~accessibility, 0.158
@@ -62,7 +62,7 @@ description-similarity warnings, not name conflicts.
 - **Live catalog (from this session's persisted log)**: **71 entries** = 43/43 user-root model-invocable skills +
   22 `dsh-rev-eng` provider skills + 7 office plugin skills − 1 cross-provider duplicate. 0 of the 43 missing,
   0 of the 6 aliases leaked, rendered description lengths match the audit 43/43
-  ([catalog-crosscheck.json](https://github.com/Stijnus/dsh-skills-manager/blob/main/verify/raw/catalog-crosscheck.json)). Observed duplicate:
+  ([catalog-crosscheck.json](https://github.com/Stijnus/dsh-skills-studio/blob/main/verify/raw/catalog-crosscheck.json)). Observed duplicate:
   `reverse-engineer-anything` is in `~/.agents` (403-char description) and in the `dsh-rev-eng` plugin (422 chars);
   the catalog renders the **user-root copy** — the preset layer beats the global plugin regardless of its rank 400.
 - **Invocation & rendering**: `disable-model-invocation: true` hides a skill from the model catalog but not from
@@ -103,8 +103,8 @@ description-similarity warnings, not name conflicts.
 ## 6. Reproduce
 ```bash
 # audit scripts + evidence live in the standalone plugin repository
-git clone https://github.com/Stijnus/dsh-skills-manager.git /tmp/dsh-skills-manager
-PLUGIN=/tmp/dsh-skills-manager
+git clone https://github.com/Stijnus/dsh-skills-studio.git /tmp/dsh-skills-studio
+PLUGIN=/tmp/dsh-skills-studio
 cd "$HOME/Documents/deepseek-harness/default-workspace"
 (cd .dsh-recon && node asar.mjs extract 'dsh/node_modules/yaml' /tmp/dsm-audit/yaml-pkg)  # entry is 1 byte short:
 printf '}' >> /tmp/dsm-audit/yaml-pkg/dsh/node_modules/yaml/package.json
@@ -116,6 +116,6 @@ node ds-stack/tools/validate.mjs ~/.agents/skills && node ds-stack/tools/conflic
 python3 "$PLUGIN/verify/extract-catalog.py" "$HOME/.dsh/sessions/<session>/session.v4.jsonl.zstd" \
   "$PLUGIN/verify/raw/catalog-model-71.txt"
 ```
-Evidence: [`audit-roots.mjs`](https://github.com/Stijnus/dsh-skills-manager/blob/main/verify/audit-roots.mjs) · [`extract-catalog.py`](https://github.com/Stijnus/dsh-skills-manager/blob/main/verify/extract-catalog.py) ·
-[`verify/raw/`](https://github.com/Stijnus/dsh-skills-manager/tree/main/verify/raw): `audit-roots.json`, `validate-{installed,source}.txt`, `conflicts-{installed,source}.json`,
+Evidence: [`audit-roots.mjs`](https://github.com/Stijnus/dsh-skills-studio/blob/main/verify/audit-roots.mjs) · [`extract-catalog.py`](https://github.com/Stijnus/dsh-skills-studio/blob/main/verify/extract-catalog.py) ·
+[`verify/raw/`](https://github.com/Stijnus/dsh-skills-studio/tree/main/verify/raw): `audit-roots.json`, `validate-{installed,source}.txt`, `conflicts-{installed,source}.json`,
 `catalog-model-71.txt`, `catalog-crosscheck.json`.
