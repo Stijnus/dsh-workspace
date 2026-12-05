@@ -2,11 +2,11 @@ PLUGIN AUDIT — PER-PLUGIN BUG STATUS (Codex-agent work review)
 Generated 2026-10-25, Europe/Brussels, from read-only repo analysis.
 
 ROOTS
-  [WS]      /Users/stijnus/Documents/deepseek-harness/default-workspace
-  [PLUGINS] /Users/stijnus/Developer/GitHub/Deepseek Plugins
+  [WS]      <workspace>
+  [PLUGINS] <plugins-dir>
 
 EVIDENCE LIMIT
-  /Users/stijnus/Documents/Codex is not readable ("Operation not permitted").
+  ~/Documents/Codex is not readable ("Operation not permitted").
   No Codex task logs were read. Anything depending on those logs is marked
   unverified, never estimated. No live GUI, Electron, browser, VoiceOver or npm
   registry check was possible; tests were run locally where dependencies allowed.
@@ -95,7 +95,7 @@ CODEX-AGENT ACTIVITY TRACE (what is actually attributable)
 | working tree only            | dsh-workspace-status     | Unknown; no git history                        | no .git                                    |
 +------------------------------+--------------------------+------------------------------------------------+--------------------------------------------+
   Reading: only dsh-composer-predictions has explicit Codex attribution (release
-  reports filed under /Users/stijnus/Documents/Codex). Local DSH session titles
+  reports filed under ~/Documents/Codex). Local DSH session titles
   also show "Codex composer predictions tab completion" snapshots at 10:44/10:46
   ([WS] .playwright-cli/page-2026-10-25T10-44-30-759Z.yml:32-42). There is NO
   Codex marker in the moodboard or move-to-workspace histories (grep of tracked
@@ -104,7 +104,7 @@ CODEX-AGENT ACTIVITY TRACE (what is actually attributable)
   Codex logs are permission-denied. Their code WAS reviewed here via git/diff.
 
 BLOCKERS
-  - Codex attribution hole: /Users/stijnus/Documents/Codex is EPERM. Only
+  - Codex attribution hole: ~/Documents/Codex is EPERM. Only
     composer-predictions has explicit Codex evidence; moodboard, move-to-workspace,
     workspace-status, claude-skills, sidebar-hello and prompt-optimizer agent
     authorship is unverified. Do not write "Codex did X" for those.

@@ -90,3 +90,8 @@ They stay on disk; see [.gitignore](.gitignore).
 - `ds-stack/upstream/deepseek-stack/` is the pristine upstream pack © 2026 AICodeKing, MIT;
   its `LICENSE` applies to that source tree.
 - Claude Code and DeepSeek Harness are their owners' products; names are used descriptively.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Third-party material vendored under `ds-stack/upstream/` keeps the
+licence stated above.

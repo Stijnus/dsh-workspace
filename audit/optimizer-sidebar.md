@@ -4,7 +4,7 @@ Read-only audit — neither plugin was edited, no `npm install` was run, and no 
 verification was performed. Every "resolved" verdict below is code + test evidence, not a
 browser run.
 
-- A: `prompt-optimizer/` → symlink to `/Users/stijnus/Developer/GitHub/Deepseek Plugins/dsh-prompt-optimizer`,
+- A: `prompt-optimizer/` → symlink to `<plugins-dir>/dsh-prompt-optimizer`,
   v0.2.1, HEAD `ad5922d` (clean), tag `v0.2.1` → commit `c4952a2`. `git diff c4952a2..HEAD -- client.js index.js test/` is empty.
 - B: `plugins/dsh-sidebar-hello/`, v0.1.0, untracked directory, no git history, no tests, no `node_modules`.
 
@@ -113,7 +113,7 @@ Each host failure has the same root cause:
 
 ```
 Error: ENOENT: no such file or directory, lstat
-  '/Users/stijnus/Developer/GitHub/Deepseek Plugins/dsh-prompt-optimizer/node_modules'
+  '<plugins-dir>/dsh-prompt-optimizer/node_modules'
   at async buildFixture (…/test/host.test.mjs:37:3)
 ```
 

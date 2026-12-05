@@ -46,8 +46,8 @@ restart. Proof: `verification/settings-agent-presets-reviewer.png`.
 
 1. Open **Settings → Agent presets**.
 2. Choose **Let the agent help me create a preset** (or **Plugins → Add plugin → Let the agent create a plugin**).
-3. Ask it to install the bundle at the absolute path of `reviewer-preset/`, e.g.
-   `/Users/stijnus/Documents/deepseek-harness/default-workspace/dsh-custom-agents/reviewer-preset`.
+3. Ask it to install the bundle at the absolute path of `reviewer-preset/` inside
+   your checkout, e.g. `$PWD/dsh-custom-agents/reviewer-preset`.
    Creator mode has the `plugin_manager` tool and will call `install_bundle`.
 4. Approve the install (it needs Full access or a one-off approval because a
    bundle patch can execute host code).
@@ -57,7 +57,7 @@ restart. Proof: `verification/settings-agent-presets-reviewer.png`.
 **Option B — CLI (CLI profiles such as `web`/`headless`):**
 
 ```sh
-dsh plugin --profile web add /Users/stijnus/Documents/deepseek-harness/default-workspace/dsh-custom-agents/reviewer-preset
+dsh plugin --profile web add "$PWD/dsh-custom-agents/reviewer-preset"
 ```
 
 This installs the bundle package and adds its patch layer to that profile. The

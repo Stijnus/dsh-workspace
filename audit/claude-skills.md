@@ -1,6 +1,6 @@
 # Audit — dsh-claude-skills v0.2.0 (tag v0.2.0 → 78531f1)
 
-Scope: `/Users/stijnus/Documents/deepseek-harness/default-workspace/dsh-claude-skills` — plugin only
+Scope: `<workspace>/dsh-claude-skills` — plugin only
 (git history `2015bca`, `b5ee35e`, `78531f1`; `package.json` version 0.2.0). Method: read `package.json`,
 `cordis.patch.yml`, `README.md`, `types/index.d.ts`, all 7 `src/*.js`, all 6 `test/*.js`; ran the suite
 3×; executed two edge probes; cross-checked host-side mechanism in the local DSH checkout. Did **not**

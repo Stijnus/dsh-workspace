@@ -1,6 +1,6 @@
 # dsh-moodboard audit — v0.2.5
 
-Target: `/Users/stijnus/Developer/GitHub/Deepseek Plugins/dsh-moodboard` (read-only; no edits, no `npm install`).
+Target: `<plugins-dir>/dsh-moodboard` (read-only; no edits, no `npm install`).
 Audited revision: `0fd8528` (`HEAD -> main`, tag `v0.2.5`), clean tree, no `node_modules`. Node `v24.18.0`. Local timezone Europe/Brussels (CEST, UTC+1); **playwright-cli file names are UTC (`Z`), commits are `+0100`**. No live-GUI verification was performed; findings are source/log/git evidence only.
 
 ## Summary
@@ -120,7 +120,7 @@ Scanned all 14 `.playwright-cli/console-*.log` files and 117 `page-*.yml` snapsh
 - **Integration status: not missing — integrated into `ed5f560` (0.2.4 UI modernization, 14:24Z).** `ed5f560:client.js` differs from `stash@{1}:client.js` by only 6 lines (3 insertions/3 deletions); one of those hunks *is* stash@{0}'s `aside → div role="region"` change (`ed5f560:client.js:5007`; current `client.js:4736`). So both stashes' client changes reached `main`; stash@{0}'s screenshot was superseded by the refreshed `docs/panel.png` (239,259 bytes, `bdf5ef7`). The stashes were never dropped, so they remain as a duplicate snapshot, not as lost work. Ambiguity: "other-agent" is only the user-supplied stash message; nothing records who wrote it.
 - **Author-email switch does not partition agents.** noreply `72551117+Stijnus@users.noreply.github.com` is used for 0.1.0–0.2.2 (`6727c54`…`f9caf21`), for `ed5f560`, `bdf5ef7`, `0fd8528`, and for both stash commits; local `stijnus@Stijnuss-MacBook-Air.local` is used for all five 0.2.3 commits (`e4ebb8f`, `ee30ebe`, `b090a23`, `35ff620`, `b38eb2f`) **and** for `f483a2d` (0.2.4 palette removal), which sits between noreply commits. Conclusion: email correlates loosely with the 0.2.3 series but is not a reliable agent boundary (identity/config toggles within the 0.2.4 window).
 - **Reflog:** `git log -g` shows 11 commit entries plus `clone: from https://github.com/Stijnus/dsh-moodboard.git` (`ac61468`); no reset/amend/checkout entries. `git fsck` finds no unreachable objects. No hidden or abandoned agent branch; any uncommitted intermediate state (including the TDZ WIP) is unrecoverable from this repo.
-- **Codex / agent markers:** `git grep -i "codex"` across tracked files → none; `grep -ri "codex"` across all 131 `.playwright-cli` artifacts → none. `/Users/stijnus/Documents/Codex` returns **`Operation not permitted`**, so external Codex logs are unavailable — Codex involvement in the moodboard work is **unverified**, not asserted. (The workspace file `HANDOFF.md:71-73` cites `/Users/stijnus/Documents/Codex/...` outputs, but those concern the separate `dsh-composer-predictions` release, not this repo.)
+- **Codex / agent markers:** `git grep -i "codex"` across tracked files → none; `grep -ri "codex"` across all 131 `.playwright-cli` artifacts → none. `~/Documents/Codex` returns **`Operation not permitted`**, so external Codex logs are unavailable — Codex involvement in the moodboard work is **unverified**, not asserted. (The workspace file `HANDOFF.md:71-73` cites `~/Documents/Codex/...` outputs, but those concern the separate `dsh-composer-predictions` release, not this repo.)
 
 ## 6. Unverified / not tested
 
