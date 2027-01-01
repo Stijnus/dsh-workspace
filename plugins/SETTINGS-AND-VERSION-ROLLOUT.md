@@ -181,7 +181,7 @@ other sessions work; always read the current `package.json`.
 | 9 | `dsh-update-watch` | `dsh-update-watch` | Its own settings live in Settings → General → Version and updates; its version check should not recursively offer updating itself — use the same card logic. |
 | 10 | `dsh-workspace-status` | `dsh-workspace-status` | No settings/web route hit; check its sidebar settings/panel and add the version card. |
 | 11 | `dsh-workspace-studio` | `dsh-workspace-studio` | Own `webServer` routes (`index.js`, `sections.js`); locate its settings UI. |
-| 12 | `dsh-artex-recon` | `dsh-artex-recon` | Prepared for the first public release (0.1.0): full Settings form and Latest release rail card, `.gitignore`, README, CHANGELOG, LICENSE, RELEASING.md and tag workflows added; committed on local `main` (`3775f90`). First release still needs the public GitHub repo and npm pending trusted publisher / interactive login (`plugins/dsh-artex-recon/RELEASING.md`). |
+| 12 | `dsh-artex-recon` | `dsh-artex-recon` | Prepared for the first public release (0.1.0): full Settings form and Latest release rail card, `.gitignore`, README, CHANGELOG, LICENSE, RELEASING.md and tag workflows added; committed on local `main` (`e1c4df6`). First release still needs the public GitHub repo and npm pending trusted publisher / interactive login (`plugins/dsh-artex-recon/RELEASING.md`). |
 
 ## Future plugins
 
