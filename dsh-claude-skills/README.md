@@ -6,7 +6,7 @@ It contributes `<gitRoot>/.claude/skills` and `~/.claude/skills` (or `$CLAUDE_CO
 
 Part of the A+B build described in [`../dsh-compat-landscape.md`](../dsh-compat-landscape.md): gap **G1** (no `.claude/skills` provider) plus the conformance suite from **G3**.
 
-> **Status: v0.2.0 (live reload) installed and verified on DeepSeek Harness `0.2.1-rc.2.** Mounted in the `web` and `headless` profiles as `id: claude-skills`. Verified through the live registry on a fresh host boot: `.claude`-only skills are served as `user-claude/claude-code` and `project-claude/claude-code`. While wiring this up, one real mount bug surfaced: Cordis refuses `ctx.skills` access unless the plugin declares `export const inject = ['skills']` — the error is `cannot get property "skills" without inject`, and the plugin silently does not activate. There is a regression test for it.
+> **Status: v0.2.1 (live reload) installed and verified on DeepSeek Harness `0.2.1-rc.2.** Mounted in the `web` and `headless` profiles as `id: claude-skills`. Verified through the live registry on a fresh host boot: `.claude`-only skills are served as `user-claude/claude-code` and `project-claude/claude-code`. While wiring this up, one real mount bug surfaced: Cordis refuses `ctx.skills` access unless the plugin declares `export const inject = ['skills']` — the error is `cannot get property "skills" without inject`, and the plugin silently does not activate. There is a regression test for it.
 
 ## What it does
 
@@ -135,7 +135,7 @@ then ask the same session to load `my-new-skill`. Before v0.2.0 that returned `u
 ## Tests
 
 ```bash
-node --test          # 54 tests, no dependencies
+node --test          # 55 tests, no dependencies
 ```
 
 The suite is the point, not an afterthought — it encodes the rules so drift is visible:

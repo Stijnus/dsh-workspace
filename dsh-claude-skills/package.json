@@ -1,6 +1,6 @@
 {
   "name": "dsh-claude-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Read-only Claude Code skill provider for DeepSeek Harness \u2014 exposes ~/.claude/skills and <project>/.claude/skills to ctx.skills, with live reload, without touching the .claude directory.",
@@ -18,7 +18,8 @@
     "src/**/*.js",
     "types/**/*.d.ts",
     "cordis.patch.yml",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "test": "node --test",
