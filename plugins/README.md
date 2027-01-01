@@ -66,7 +66,7 @@ Roep de plugin-manager aan met `action: set_plugin`, `target: include:<entry>` e
 ### 4. Vastleggen en publiceren
 
 - De twaalf gepubliceerde plugins zijn eigen git-repo's met origin naar GitHub; `dsh-artex-recon` blijft voorlopig lokaal (geen git-repo en geen remote). Na een geslaagde wijziging in een van de twaalf: `git -C plugins/<naam> add -A`, `git -C plugins/<naam> commit -m "..."` en `git -C plugins/<naam> push`.
-- Alleen voor een nieuwe npm-release: versie ophogen en de `dsh-plugin-release`-workflow volgen (gated tag, provenance, marktindex). Voor lokaal gebruik is dat niet nodig.
+- Alleen voor een nieuwe npm-release: versie ophogen, commiten en een `v<versie>`-tag pushen. Alle twaalf plugins gebruiken dezelfde herbruikbare workflow in `Stijnus/dsh-plugin-workflows` (tag → validatie → install/build/test → npm publish met provenance → GitHub Release met npm-tarball + SHA-256 → marktindex bijwerken → jsDelivr-purge). De marktindex wordt daarna automatisch bijgewerkt; niet meer met de hand. `workflow_dispatch` is een dry run; `sync_index=true` werkt de index bij voor een al gepubliceerde versie. Alleen `dsh-workspace-studio` houdt zijn eigen `market-index.json` handmatig bij via een PR omdat `main` daar beschermd is; de suite-index werkt wel automatisch. Voor lokaal gebruik is een release niet nodig.
 
 ### Nieuwe plugin toevoegen of verwijderen
 
