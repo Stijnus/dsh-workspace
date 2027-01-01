@@ -167,9 +167,7 @@ function parseScalar(text) {
   const value = text.trim()
   if (value === '') return null
   if (value.startsWith('"') && value.endsWith('"') && value.length >= 2) {
-    return value.slice(1, -1).replace(/\\(["\\nt])/g, (_, ch) => (
-      ch === 'n' ? '\n' : ch === 't' ? '\t' : ch
-    ))
+    return decodeDoubleQuoted(value)
   }
   if (value.startsWith("'") && value.endsWith("'") && value.length >= 2) {
     return value.slice(1, -1).replace(/''/g, "'")
@@ -179,6 +177,25 @@ function parseScalar(text) {
   if (value === 'null' || value === '~') return null
   if (/^-?\d+(?:\.\d+)?$/.test(value)) return Number(value)
   return value
+}
+
+/**
+ * Decode a double-quoted YAML scalar. Serialized values are JSON strings, so
+ * prefer JSON's full escape set (including `\r`, `\b`, `\f`, and `\uXXXX`);
+ * fall back to the subset's older escape handling for YAML-only inputs.
+ * @param {string} text quoted scalar including its quotes
+ * @returns {string}
+ */
+function decodeDoubleQuoted(text) {
+  try {
+    const decoded = JSON.parse(text)
+    if (typeof decoded === 'string') return decoded
+  } catch {
+    // Not valid JSON; keep the limited escape set the subset has always read.
+  }
+  return text.slice(1, -1).replace(/\\(["\\nt])/g, (_, ch) => (
+    ch === 'n' ? '\n' : ch === 't' ? '\t' : ch
+  ))
 }
 
 /** Strip a trailing `# comment` that is outside quotes. @param {string} text */

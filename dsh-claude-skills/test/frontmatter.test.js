@@ -178,3 +178,8 @@ test('reads whenToUse from any accepted spelling', () => {
     assert.equal(result.skill.whenToUse, 'when you need it', key)
   }
 })
+
+test('double-quoted scalars decode the full JSON control-escape set', () => {
+  const parsed = parseYamlSubset('description: "carriage\\rreturn\\u0001backspace\\bformfeed\\f"')
+  assert.equal(parsed.description, 'carriage\rreturn\u0001backspace\bformfeed\f')
+})
