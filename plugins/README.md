@@ -8,13 +8,13 @@ Overzicht van de 13 eigen plugins in `plugins/`, zoals gecontroleerd op 1 januar
 | 2 | `dsh-composer-predictions` | `dsh-composer-predictions` | 1.3.8 | ✅ | ✅ active | clean |
 | 3 | `dsh-composer-snippets` | `dsh-composer-snippets` | 0.3.7 | ✅ | ✅ active | clean |
 | 4 | `dsh-ds-kanban` | `dsh-ds-kanban` | 0.4.9 | ✅ | ✅ active | clean |
-| 5 | `dsh-local-router` | `dsh-local-router` | 0.1.5 | ✅ | ✅ active | WIP |
+| 5 | `dsh-local-router` | `dsh-local-router` | 0.1.6 | ✅ | ✅ active | clean |
 | 6 | `dsh-moodboard` | `dsh-moodboard` | 0.4.10 | ✅ | ✅ active | clean |
 | 7 | `dsh-prompt-rewrite` | `dsh-prompt-rewrite` | 0.2.13 | ✅ | ✅ active | clean |
 | 8 | `dsh-rev-eng` | `dsh-rev-eng` | 0.2.8 | ✅ | ✅ active | clean |
 | 9 | `dsh-skills-studio` | `dsh-skills-studio` | 0.3.2 | ✅ | ✅ active | clean |
 | 10 | `dsh-supabase` | `@stijnus/dsh-supabase` | 0.1.6 | ✅ | ✅ active | clean |
-| 11 | `dsh-update-watch` | `dsh-update-watch` | 0.4.5 | ✅ | ✅ active | WIP |
+| 11 | `dsh-update-watch` | `dsh-update-watch` | 0.4.6 | ✅ | ✅ active | clean |
 | 12 | `dsh-workspace-status` | `dsh-workspace-status` | 0.5.4 | ✅ | ✅ active | clean |
 | 13 | `dsh-workspace-studio` | `dsh-workspace-studio` | 0.3.16 | ✅ | ✅ active¹ | clean |
 
@@ -23,7 +23,7 @@ Overzicht van de 13 eigen plugins in `plugins/`, zoals gecontroleerd op 1 januar
 - ¹ `dsh-workspace-studio` heeft twee actieve entries: `workspace-studio-moves` en `workspace-studio-sections`.
 - **Gelinkt** = profiel-dependency, `node_modules`-symlink en bundle-entry zijn alle drie geverifieerd, met 0 afwijkingen.
 - `dsh-supabase` is de enige plugin waarvan de mapnaam afwijkt van de pakketnaam (`@stijnus/dsh-supabase`).
-- **Versiekaart-fix (1 januari 2027):** de My Plugins-paginas lezen de geinstalleerde versie nu per request, zodat een release in een gelinkte checkout niet vals als **Update available** verschijnt. Alle 13 plugins zijn lokaal aangepast; 11 plugins kregen een patchrelease. `dsh-local-router` is lokaal bijgewerkt maar nog niet gereleased; `dsh-local-router` en `dsh-update-watch` hebben daarnaast nog niet-gecommitte wijzigingen uit andere sessies in hun working tree.
+- **Versiekaart-fix (1 januari 2027):** de My Plugins-paginas lezen de geinstalleerde versie nu per request, zodat een release in een gelinkte checkout niet vals als **Update available** verschijnt. Alle 13 plugins zijn lokaal aangepast; 11 plugins kregen een patchrelease. `dsh-local-router` (0.1.6, lokale-runtime-setup en connect-as-backend) en `dsh-update-watch` (0.4.6, stable-channel-compatibiliteitscheck) zijn op 2 januari 2027 uitgebracht; hun working trees zijn clean.
 - `–` bij Git = lokale workspace-plugin zonder eigen git-repo. `dsh-artex-recon` blijft voorlopig strikt lokaal: geen git-repo en geen publicatie op GitHub, npm of een marketplace. De andere twaalf zijn op 1 januari 2027 gereleased en hun `main` en tags staan op GitHub.
 - Buiten deze 13 staat `dsh-cost-meter` nog actief: een externe npm-plugin, niet in `plugins/` en niet van deze workspace.
 - Plugins bewerken doe je in `plugins/<map>/`; daarna herlaadt de plugin-manager de entry. Wijzigingen in een client-bundle komen via Client-HMR in de open pagina.
