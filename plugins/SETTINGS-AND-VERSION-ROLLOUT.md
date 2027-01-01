@@ -4,9 +4,9 @@ Status: **all 13 workspace plugins are done and live-verified (2027-01-01).** Sc
 and the machine-readable check log are in `plugin-review-screenshots/` on disk at
 the workspace root (kept local, like the other verification screenshots). The twelve
 npm-published plugins were committed, tagged, released on npm and GitHub, and their
-marketplace indexes were updated on 2027-01-01. `dsh-artex-recon` is prepared and
-committed locally at 0.1.0; its GitHub repository and first npm publish still need
-the owner's credentials and consent.
+marketplace indexes were updated on 2027-01-01. `dsh-artex-recon` stays local-only
+for now: its files are prepared at 0.1.0, but it has no git repository and is not
+published on GitHub, npm or any marketplace.
 
 The goal is to give every released workspace plugin the same My Plugins experience
 as “dsh-cost-meter”: a real **Settings** tab on the plugin page, and a **Version
@@ -181,7 +181,7 @@ other sessions work; always read the current `package.json`.
 | 9 | `dsh-update-watch` | `dsh-update-watch` | Its own settings live in Settings → General → Version and updates; its version check should not recursively offer updating itself — use the same card logic. |
 | 10 | `dsh-workspace-status` | `dsh-workspace-status` | No settings/web route hit; check its sidebar settings/panel and add the version card. |
 | 11 | `dsh-workspace-studio` | `dsh-workspace-studio` | Own `webServer` routes (`index.js`, `sections.js`); locate its settings UI. |
-| 12 | `dsh-artex-recon` | `dsh-artex-recon` | Prepared for the first public release (0.1.0): full Settings form and Latest release rail card, `.gitignore`, README, CHANGELOG, LICENSE, RELEASING.md and tag workflows added; committed on local `main` (`e1c4df6`). First release still needs the public GitHub repo and npm pending trusted publisher / interactive login (`plugins/dsh-artex-recon/RELEASING.md`). |
+| 12 | `dsh-artex-recon` | `dsh-artex-recon` | Local-only by decision (0.1.0): full Settings form and Latest release rail card are in the local files; `.gitignore`, README, CHANGELOG, LICENSE, RELEASING.md and release workflows are prepared as future guidance. No git repository, GitHub repository, npm package or marketplace entry exists; keep it local until the owner approves a release. |
 
 ## Future plugins
 

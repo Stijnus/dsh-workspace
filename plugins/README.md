@@ -4,7 +4,7 @@ Overzicht van de 13 eigen plugins in `plugins/`, zoals gecontroleerd op 1 januar
 
 | # | Map in `plugins/` | Pakketnaam | Versie | Gelinkt | Live | Git |
 |---:|---|---|---:|:---:|:---:|:---:|
-| 1 | `dsh-artex-recon` | `dsh-artex-recon` | 0.1.0 | ✅ | ✅ active | lokaal |
+| 1 | `dsh-artex-recon` | `dsh-artex-recon` | 0.1.0 | ✅ | ✅ active | – |
 | 2 | `dsh-composer-predictions` | `dsh-composer-predictions` | 1.3.7 | ✅ | ✅ active | clean |
 | 3 | `dsh-composer-snippets` | `dsh-composer-snippets` | 0.3.6 | ✅ | ✅ active | clean |
 | 4 | `dsh-ds-kanban` | `dsh-ds-kanban` | 0.4.8 | ✅ | ✅ active | clean |
@@ -23,7 +23,7 @@ Overzicht van de 13 eigen plugins in `plugins/`, zoals gecontroleerd op 1 januar
 - ¹ `dsh-workspace-studio` heeft twee actieve entries: `workspace-studio-moves` en `workspace-studio-sections`.
 - **Gelinkt** = profiel-dependency, `node_modules`-symlink en bundle-entry zijn alle drie geverifieerd, met 0 afwijkingen.
 - `dsh-supabase` is de enige plugin waarvan de mapnaam afwijkt van de pakketnaam (`@stijnus/dsh-supabase`).
-- `lokaal` bij Git = eigen git-repo met een commit op `main`, maar nog zonder GitHub-remote; voor `dsh-artex-recon` moeten het GitHub-repo en de eerste npm-publicatie nog worden aangemaakt. De andere twaalf zijn op 1 januari 2027 gereleased en hun `main` en tags staan op GitHub.
+- `–` bij Git = lokale workspace-plugin zonder eigen git-repo. `dsh-artex-recon` blijft voorlopig strikt lokaal: geen git-repo en geen publicatie op GitHub, npm of een marketplace. De andere twaalf zijn op 1 januari 2027 gereleased en hun `main` en tags staan op GitHub.
 - Buiten deze 13 staat `dsh-cost-meter` nog actief: een externe npm-plugin, niet in `plugins/` en niet van deze workspace.
 - Plugins bewerken doe je in `plugins/<map>/`; daarna herlaadt de plugin-manager de entry. Wijzigingen in een client-bundle komen via Client-HMR in de open pagina.
 
@@ -64,7 +64,7 @@ Roep de plugin-manager aan met `action: set_plugin`, `target: include:<entry>` e
 
 ### 4. Vastleggen en publiceren
 
-- Elke plugin is een eigen git-repo met origin naar GitHub. Na een geslaagde wijziging: `git -C plugins/<naam> add -A`, `git -C plugins/<naam> commit -m "..."` en `git -C plugins/<naam> push`.
+- De twaalf gepubliceerde plugins zijn eigen git-repo's met origin naar GitHub; `dsh-artex-recon` blijft voorlopig lokaal (geen git-repo en geen remote). Na een geslaagde wijziging in een van de twaalf: `git -C plugins/<naam> add -A`, `git -C plugins/<naam> commit -m "..."` en `git -C plugins/<naam> push`.
 - Alleen voor een nieuwe npm-release: versie ophogen en de `dsh-plugin-release`-workflow volgen (gated tag, provenance, marktindex). Voor lokaal gebruik is dat niet nodig.
 
 ### Nieuwe plugin toevoegen of verwijderen
