@@ -21,3 +21,19 @@
 # dsh-custom-agents: local verification evidence (desktop-profile backup and a
 # screenshot of the user's own sessions) stays on disk only.
 /dsh-custom-agents/verification/
+
+# Local scratch and verification artifacts from plugin work. These stay on
+# disk only; .verification/ and plugin-review-screenshots/ are kept as local
+# evidence for the update-path and plugin-page checks.
+.DS_Store
+/.dsh-theme-study/
+/.market-work/
+/.probe/
+/.release-titles/
+/.repo-analysis/
+/.rev-eng-test/
+/.review-work/
+/.sidebar-repro/
+/.snippets-verify/
+/.verification/
+/plugin-review-screenshots/
