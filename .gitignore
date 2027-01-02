@@ -37,3 +37,8 @@
 /.snippets-verify/
 /.verification/
 /plugin-review-screenshots/
+
+# Artex work stays local only: never commit or push these paths.
+/ARTEX-*
+/artex-quarantine/
+/plugins/dsh-artex-recon/
