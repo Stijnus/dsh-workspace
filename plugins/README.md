@@ -72,3 +72,22 @@ Roep de plugin-manager aan met `action: set_plugin`, `target: include:<entry>` e
 
 - Toevoegen: zet de pluginmap in `plugins/` (met `package.json`, `dsh.bundle` en `cordis.patch.yml`) en roep daarna `plugin_manager` met `install_bundle` en het absolute pad aan.
 - Verwijderen: `plugin_manager` met `remove_bundle`; pas daarna eventueel de map verwijderen. Bewerk `~/.dsh/profiles/desktop/package.json` niet met de hand.
+
+## Release uitbrengen
+
+Alleen een **tag-push** (`vX.Y.Z`) start een release; een gewone commit of push naar `main` draait alleen de test-workflow (geen npm-publicatie, geen GitHub Release, geen marktindex-update). De tag moet exact gelijk zijn aan `v` + `package.json` `version`.
+
+1. Werk de wijziging bij, draai de tests en zet de nieuwe versie in `package.json` en `CHANGELOG.md` (bij `dsh-local-router` ook de `VERSION`-constante in `src/version.ts`; bij nieuwe dependencies de lockfile meenemen).
+2. Commit en push naar `main` — dit draait alleen de tests.
+3. Maak en push de tag:
+
+   ```bash
+   cd plugins/<naam>
+   git tag -a "v<versie>" -m "<versie>"
+   git push origin main
+   git push origin "v<versie>"
+   ```
+
+4. De tag-push start de gedeelde workflow in `Stijnus/dsh-plugin-workflows`: tag/versie valideren → installeren, typechecken, builden en testen → `npm publish` met provenance → npm-versie verifiëren → GitHub Release met npm-tarball en SHA-256 → eigen marktindex én suite-index bijwerken → jsDelivr-purgen.
+5. Handmatig een dry run: `gh workflow run release.yml -R Stijnus/<naam> -F sync_index=false` (publiceert niets). Om de marktindex voor een al gepubliceerde versie opnieuw bij te werken: `-F sync_index=true`.
+6. Uitzonderingen: `dsh-workspace-studio` houdt zijn eigen `market-index.json` handmatig via een PR bij (de suite-index gaat automatisch); `dsh-artex-recon` is nog niet gepubliceerd.
